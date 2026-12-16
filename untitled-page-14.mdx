@@ -164,3 +164,67 @@ title: "云平台流程配置"
 - 流程下载到 APP 后，开启流程，通过对机器人说出相应关键词触发不同任务。
 
 > ![Image](/images/image-299.png "Image")
+
+# 备注
+
+////////////////云平台流程常用代码/////////////
+
+（1）导航抓水送水 
+
+@LLMTask\{
+
+    "name": "take_water",
+
+    "id": "0004",
+
+    "priority": 1,
+
+    "desc": "取水",
+
+    "complete_wait": 2000,
+
+    "complete_request": "",
+
+    "fail_request": "",
+
+    "fail_wait": 1000,
+
+    "steps": [
+
+       \{
+
+        "name": "water",
+
+        "motion": "move_pick_bottle",
+
+        "from": "L4",
+
+        "to": "L3",
+
+        "isPick": false,
+
+        "isMove": false,
+
+        "ttsInfo": "给您，请接好！",
+
+        "objectName": "water",
+
+        "checkResult": true,
+
+        "asr": false,
+
+        "actions": [],
+
+        "desc": "取水",
+
+        "times": 3,
+
+        "timeout": 150000,
+
+        "fail_content": "不好意思，取水失败了"
+
+      \}
+
+    ]
+
+  \}
